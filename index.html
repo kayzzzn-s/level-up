@@ -268,8 +268,9 @@ const canEmbed=()=>!inClaude()&&/^http/.test(location.protocol);
 const ytFrame=(v,t,auto)=>'<iframe class="yt" title="Trainingsvideo" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/'+v+'?playsinline=1&amp;rel=0&amp;enablejsapi=1'+(auto?'&amp;autoplay=1':'')+(t?'&amp;start='+t:'')+'"></iframe>';
 function dayVideo(d){const v=ytId(DAYVID[d]);if(!v)return '';return canEmbed()?ytFrame(v,ytT(DAYVID[d])):'<a class="vid" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+v+'">Aufwärmvideo auf YouTube ansehen</a>'}
 const PLN={S:'sagittal',F:'frontal',T:'transversal',alle:'alle Ebenen'};
-// Nach Woche 12 geht es mit Runde 2 weiter: Woche 13 = Runde 2, Woche 1. Alte Einträge behalten ihren Schlüssel.
-const wk=w=>(w-1)%12+1,rd=w=>Math.ceil(w/12),MAXW=96;
+// Weitere Runden nach Woche 12 sind vorbereitet, aber ausgeschaltet. Mit RUNDEN=true ist Woche 13 = Runde 2, Woche 1; Einträge behalten ihren Schlüssel.
+const RUNDEN=false;
+const wk=w=>(w-1)%12+1,rd=w=>Math.ceil(w/12),MAXW=RUNDEN?96:12;
 const ph=w=>wk(w)<=4?1:wk(w)<=8?2:3;
 const key=(w,d)=>'w'+String(w).padStart(2,'0')+'d'+d;
 const items=(w,d)=>[MOBIT,...PLAN[ph(w)][d]];
@@ -282,7 +283,7 @@ const LOCAL='Nur auf diesem Handy, noch keine Sicherung';
 let logs={};try{logs=JSON.parse(localStorage.getItem(LS)||'{}')||{}}catch(e){logs={}}
 const lsSave=()=>{try{localStorage.setItem(LS,JSON.stringify(logs))}catch(e){}};
 let db=null,uid=null,view='T',touched=false,cur=firstOpen();
-function rounds(){let m=1;for(const k in logs){const E=logs[k],w=+k.slice(1,3);if(E&&(E.done||has(E)))m=Math.max(m,rd(w))}return m}
+function rounds(){let m=1;if(!RUNDEN)return m;for(const k in logs){const E=logs[k],w=+k.slice(1,3);if(E&&(E.done||has(E)))m=Math.max(m,rd(w))}return m}
 function firstOpen(){const r=rounds();for(let w=(r-1)*12+1;w<=r*12;w++)for(let d=1;d<=3;d++)if(!(logs[key(w,d)]||{}).done)return{w,d};return r*12<MAXW?{w:r*12+1,d:1}:{w:r*12,d:3}}
 const lab=w=>(w>12||rounds()>1?'Runde '+rd(w)+', ':'')+'Woche '+wk(w);
 const $=id=>document.getElementById(id);
@@ -415,8 +416,8 @@ const last=cn(head.length-1)+(rows.length+1);
 return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>'+wd.map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join('')+'</cols><sheetData><row r="1">'+head.map((h,i)=>t(cn(i)+1,h,1)).join('')+'</row>'+rows.map((r,j)=>'<row r="'+(j+2)+'">'+r.map((v,i)=>c(cn(i)+(j+2),v)).join('')+'</row>').join('')+'</sheetData><autoFilter ref="A1:'+last+'"/></worksheet>'}
 function xlsx(){const A=[],B=[],by=(x,y)=>x.o<y.o?-1:x.o>y.o?1:0;
 for(let w=1;w<=MAXW;w++)for(let d=1;d<=3;d++){const k=key(w,d),E=logs[k];if(!E)continue;const D=E.date||'';items(w,d).forEach((it,n)=>{if(it.t==='check')return;(sets(it,w,d)||[]).forEach((x,i)=>{if(!valid(x))return;
-A.push({o:D+k+String(n).padStart(2,'0')+i,r:[{d:D},rd(w),wk(w),d,PH[ph(w)].n,cat(it),short(it),i+1,num(x.kg),num(x.r),num(x.sec),[it.kgTxt,it.side?'pro Seite':''].filter(Boolean).join(', ')]})})})}
-for(const it of KG){const P=points(it.id);P.forEach((p,i)=>{const q=(a,b)=>b.top>0?{p:a.top/b.top-1}:null;B.push({o:cat(it)+short(it)+p.date+p.k,r:[cat(it),short(it),{d:p.date},rd(p.w),wk(p.w),p.top,p.r,i?q(p,P[i-1]):null,i?p.r-P[i-1].r:null,i?q(p,P[0]):null]})})}
+A.push({o:D+k+String(n).padStart(2,'0')+i,r:[{d:D},...(RUNDEN?[rd(w)]:[]),wk(w),d,PH[ph(w)].n,cat(it),short(it),i+1,num(x.kg),num(x.r),num(x.sec),[it.kgTxt,it.side?'pro Seite':''].filter(Boolean).join(', ')]})})})}
+for(const it of KG){const P=points(it.id);P.forEach((p,i)=>{const q=(a,b)=>b.top>0?{p:a.top/b.top-1}:null;B.push({o:cat(it)+short(it)+p.date+p.k,r:[cat(it),short(it),{d:p.date},...(RUNDEN?[rd(p.w)]:[]),wk(p.w),p.top,p.r,i?q(p,P[i-1]):null,i?p.r-P[i-1].r:null,i?q(p,P[0]):null]})})}
 const X='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',R='http://schemas.openxmlformats.org/officeDocument/2006/relationships',PR='http://schemas.openxmlformats.org/package/2006/',M='http://schemas.openxmlformats.org/spreadsheetml/2006/main',CT='application/vnd.openxmlformats-officedocument.spreadsheetml.';
 const f='<font><sz val="11"/><name val="Calibri"/></font>',xf=(n,o)=>'<xf numFmtId="'+n+'" fontId="'+(o?1:0)+'" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1"/>';
 return zip([['[Content_Types].xml',X+'<Types xmlns="'+PR+'content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="'+CT+'sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="'+CT+'styles+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="'+CT+'worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="'+CT+'worksheet+xml"/></Types>'],
@@ -424,8 +425,8 @@ return zip([['[Content_Types].xml',X+'<Types xmlns="'+PR+'content-types"><Defaul
 ['xl/workbook.xml',X+'<workbook xmlns="'+M+'" xmlns:r="'+R+'"><sheets><sheet name="Fortschritt" sheetId="1" r:id="rId1"/><sheet name="Alle Sätze" sheetId="2" r:id="rId2"/></sheets></workbook>'],
 ['xl/_rels/workbook.xml.rels',X+'<Relationships xmlns="'+PR+'relationships"><Relationship Id="rId1" Type="'+R+'/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="'+R+'/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="'+R+'/styles" Target="styles.xml"/></Relationships>'],
 ['xl/styles.xml',X+'<styleSheet xmlns="'+M+'"><numFmts count="2"><numFmt numFmtId="164" formatCode="dd\\.mm\\.yyyy"/><numFmt numFmtId="165" formatCode="+0%;\\-0%;0%"/></numFmts><fonts count="2">'+f+f.replace('<font>','<font><b/>')+'</fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="4">'+xf(0)+xf(0,1)+xf(164)+xf(165)+'</cellXfs><cellStyles count="1"><cellStyle name="Standard" xfId="0" builtinId="0"/></cellStyles></styleSheet>'],
-['xl/worksheets/sheet1.xml',sheet(['Kategorie','Übung','Datum','Runde','Woche','Schwerstes kg','Wdh damit','kg zum letzten Mal','Wdh zum letzten Mal','kg seit Start'],B.sort(by).map(x=>x.r),[12,42,13,9,9,15,12,20,21,15])],
-['xl/worksheets/sheet2.xml',sheet(['Datum','Runde','Woche','Tag','Phase','Kategorie','Übung','Satz','kg','Wdh','Sekunden','Hinweis'],A.sort(by).map(x=>x.r),[13,9,9,7,13,12,42,7,8,8,11,24])]])}
+['xl/worksheets/sheet1.xml',sheet(['Kategorie','Übung','Datum',...(RUNDEN?['Runde']:[]),'Woche','Schwerstes kg','Wdh damit','kg zum letzten Mal','Wdh zum letzten Mal','kg seit Start'],B.sort(by).map(x=>x.r),[12,42,13,...(RUNDEN?[9]:[]),9,15,12,20,21,15])],
+['xl/worksheets/sheet2.xml',sheet(['Datum',...(RUNDEN?['Runde']:[]),'Woche','Tag','Phase','Kategorie','Übung','Satz','kg','Wdh','Sekunden','Hinweis'],A.sort(by).map(x=>x.r),[13,...(RUNDEN?[9]:[]),9,7,13,12,42,7,8,8,11,24])]])}
 const plotRO=new ResizeObserver(()=>plot());
 function near(e){const s=$('plot'),b=s.getBoundingClientRect(),x=e.clientX-b.left;let m=0;ses.forEach((p,i)=>{if(Math.abs(xAt(i,b.width)-x)<Math.abs(xAt(m,b.width)-x))m=i});pick(ses[m].k)}
 document.addEventListener('pointerdown',e=>{if(e.target.closest('#plot'))near(e)});
@@ -532,7 +533,7 @@ if(b.id==='backup'){const txt=JSON.stringify(logs);navigator.clipboard&&navigato
 addDates();setStatus(LOCAL);
 // Lädt die Seite mitten im Training neu, geht es bei derselben Übung weiter
 let back=null;try{back=JSON.parse(localStorage.getItem(TK)||'null')}catch(e){}
-if(back&&Date.now()-back.t<108e5&&PLAN[ph(back.w)]&&PLAN[ph(back.w)][back.d]){cur={w:back.w,d:back.d};render();trOpen(back.i)}else render();
+if(back&&back.w<=MAXW&&Date.now()-back.t<108e5&&PLAN[ph(back.w)]&&PLAN[ph(back.w)][back.d]){cur={w:back.w,d:back.d};render();trOpen(back.i)}else render();
 // Ohne Claude (eigene Website): Dateien direkt herunterladen und den Browser bitten, die Einträge dauerhaft zu behalten
 const ownSave={save:async({filename,data})=>{const a=document.createElement('a'),u=URL.createObjectURL(data);a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4)}};
 if(gh)ghSync();
