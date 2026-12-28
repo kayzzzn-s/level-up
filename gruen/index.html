@@ -129,7 +129,7 @@ iframe.yt{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:10px
 <div class="seg" role="group" aria-label="Ansicht"><button id="vT" aria-pressed="true">Training</button><button id="vH" aria-pressed="false">Verlauf</button></div></header>
 <section class="board" aria-label="12 Wochen Übersicht"><div class="seg" id="rounds" role="group" aria-label="Runde"></div><div class="phases" id="phases"></div><div class="grid" id="grid"></div><div class="wkl" id="wkl"></div><p class="legend">Zeilen = Tag 1–3 · gefüllt = abgeschlossen · tippen zum Springen</p></section>
 <main id="main"></main>
-<p class="foot">12-Wochen-Plan für Finnlo Autark 2600 + Kettlebells. Vorschläge folgen der doppelten Progression: erst alle Sätze am oberen Ende der Wiederholungen, dann +5 kg (ein Stein).<br>Version vom 28.12.2026, 13:32 Uhr</p>
+<p class="foot">12-Wochen-Plan für Finnlo Autark 2600 + Kettlebells. Vorschläge folgen der doppelten Progression: erst alle Sätze am oberen Ende der Wiederholungen, dann +5 kg (ein Stein).<br>Version vom 28.12.2026, 16:23 Uhr</p>
 </div>
 <div id="tr" role="dialog" aria-modal="true" aria-label="Training" hidden>
 <div class="th"><b class="num" id="tc" aria-live="polite"></b><button data-tr="x">Schließen</button></div>
@@ -194,7 +194,7 @@ const VIDEOS={
 'Carry: Suitcase March':'',
 'Anti-Rotation: Plank Shoulder Taps':''
 };
-const PROFILE={"name": "", "start": {"sq": 25, "row": 25, "rdl": 30, "cp": 20, "ss": 15, "lat": 30, "arow": 10, "chop": 10, "pallof": 10, "abtr": 15, "backtr": 15, "legcurl": 15, "legext": 15, "fly": 10, "ssrdl": 12, "hkkb": 10, "latlunge": 12, "goblet": 12, "hkcable": 10, "lift": 10, "birddog": 10, "apress": 10, "hkpallof": 10, "revfly": 5, "slrdlc": 10, "rot": 10, "rotrow": 10, "punch": 10, "slrdl": 12, "curtsy": 10, "slbox": 10, "pushpress": 12, "cossack": 12, "skater": 10}};
+const PROFILE={"name": "", "start": {"sq": 25, "row": 25, "rdl": 30, "cp": 20, "ss": 15, "lat": 30, "arow": 10, "chop": 10, "pallof": 10, "abtr": 15, "backtr": 15, "legcurl": 15, "legext": 15, "fly": 10, "ssrdl": 12, "hkkb": 8, "latlunge": 12, "goblet": 12, "hkcable": 10, "lift": 10, "birddog": 10, "apress": 10, "hkpallof": 10, "revfly": 5, "slrdlc": 10, "rot": 10, "rotrow": 10, "punch": 10, "slrdl": 12, "curtsy": 8, "slbox": 8, "pushpress": 12, "cossack": 12, "skater": 8}};
 const PH={1:{n:'Strength',w:'1–4',rule:'<strong>3 × 6–8</strong>, letzte Wdh hart (1–2 im Tank). Pause: Compounds 2 min, Rest 60–90 s. Woche 1: eher 3 Wdh im Tank, Startgewichte finden.'},
 2:{n:'Shape',w:'5–8',rule:'<strong>Woche 5: 2 Sätze, ab Woche 6: 3 Sätze</strong>, 6–10 Wdh. Pause 90 s. Mehr einbeinig und einarmig.'},
 3:{n:'Definition',w:'9–12',rule:'<strong>Woche 9: 2 Sätze, ab Woche 10: 3 Sätze</strong>, 8–12 Wdh. Compounds 60 s Pause, B + C als Zirkel.'}};
@@ -218,7 +218,7 @@ const PLAN={
 1:{1:[ply('Lateral Hop & Stick','Einbeinig seitlich springen, Landung 2 s halten.','3 × 3 / Seite','F'),sq(6,8),row(6,8),
 X('ssrdl','B1 · Accessory','Hinge: Staggered-Stance-RDL','1 KB in der Hand gegenüber dem Standbein. Wdh '+S,'kb',6,8,{pl:'S',side:1}),
 X('hkkb','B2 · Accessory','Push (V): Halbkniend einarmiges Schulterdrücken','1 KB, Knie der Druckseite am Boden. Wdh '+S,'kb',6,8,{pl:'S',side:1}),
-X('farmer','C1 · Core','Carry: Farmer Carry','2 KB à 10 kg, im Raum hin und her gehen.','time',30,45,{pl:'S',kgTxt:'2 × 10 kg'}),
+X('farmer','C1 · Core','Carry: Farmer Carry','2 KB à 8 kg, im Raum hin und her gehen.','time',30,45,{pl:'S',kgTxt:'2 × 8 kg'}),
 X('chop','C2 · Core','Rotation: Kabel-Holzhacker hoch → tief','Zugturm oben, Einzelgriff mit beiden Händen. Wdh '+S,'stack',8,8,{pl:'T',side:1,small:1}),lc(10,12)],
 2:[ply('Squat Jump mit stabiler Landung','Weich und leise landen.','3 × 4','S'),rdl(6,8),cp(6,8),
 X('latlunge','B1 · Accessory','Lunge: Laterale Lunge (Goblet)','1 KB vor der Brust. Wdh '+S,'kb',6,8,{pl:'F',side:1}),
@@ -232,10 +232,10 @@ X('pallof','C2 · Core','Anti-Rotation: Pallof Press','Zugturm auf Brusthöhe, s
 2:{1:[ply('Skater Hops','Seitlich von Bein zu Bein, kurz halten.','3 × 4 / Seite','F'),sq(6,10),row(6,10),
 X('slrdl','B1 · Accessory','Hinge: Single-Leg RDL','1 KB gegenüber dem Standbein, anfangs eine Hand am Rahmen. Wdh '+S,'kb',8,10,{pl:'S',side:1}),
 X('hkcable','B2 · Accessory','Push (V): Halbkniend einarmiges Kabeldrücken','Zugturm ganz unten, Rücken zum Turm, schräg nach vorn-oben drücken. Wdh '+S,'stack',8,10,{pl:'S',side:1,small:1}),
-X('rack','C1 · Core','Carry: Front-Rack Carry','2 KB à 10 kg auf Schulterhöhe.','time',30,45,{pl:'S',kgTxt:'2 × 10 kg'}),
+X('rack','C1 · Core','Carry: Front-Rack Carry','2 KB à 8 kg auf Schulterhöhe.','time',30,45,{pl:'S',kgTxt:'2 × 8 kg'}),
 X('lift','C2 · Core','Rotation: Kabel-Lift tief → hoch','Zugturm unten, Einzelgriff mit beiden Händen. Wdh '+S,'stack',8,8,{pl:'T',side:1,small:1}),lc(10,12)],
 2:[ply('Broad Jump','Weitsprung aus dem Stand, Landung halten.','3 × 3','S'),rdl(6,10),cp(6,10),
-X('curtsy','B1 · Accessory','Lunge: Curtsy Lunge','2 KB à 10 kg seitlich hängend, hinteres Bein diagonal hinter das vordere. Wdh '+S,'kb',8,10,{pl:'F',side:1}),
+X('curtsy','B1 · Accessory','Lunge: Curtsy Lunge','2 KB à 8 kg seitlich hängend, hinteres Bein diagonal hinter das vordere. Wdh '+S,'kb',8,10,{pl:'F',side:1}),
 X('birddog','B2 · Accessory','Pull (H): Bird-Dog-Kabelrudern','Zugturm ganz unten, Vierfüßlerstand, gegenüberliegendes Bein gestreckt. Wdh '+S,'stack',8,8,{pl:'T',side:1,small:1}),
 ab(10,12,'Rolle eine Stufe weiter hinten als in Phase 1, 3 s zurück.'),bk(10,12,'Oben 2 s halten.'),
 X('revfly','Finisher (optional)','Reverse Butterfly','Zugturm auf Schulterhöhe, einarmig. Wdh '+S,'stack',12,12,{pl:'T',side:1,small:1})],
@@ -247,7 +247,7 @@ X('hkpallof','C2 · Core','Anti-Rotation: Halbkniender Pallof Press','Zugturm Br
 3:{1:[ply('Lateral Bounds','Seitliche Sprünge ohne Pause.','3 × 5 / Seite','F'),sq(8,12),row(8,12),
 X('slrdlc','B1 · Accessory','Hinge: Single-Leg RDL am Kabel','Zugturm ganz unten, Griff gegenüber dem Standbein. Wdh '+S,'stack',10,12,{pl:'S',side:1,small:1}),
 X('pushpress','B2 · Accessory','Push (V): Split-Stand KB Push Press','Kurzer Schwung aus den Beinen, 3 s absenken. Wdh '+S,'kb',8,10,{pl:'S',side:1}),
-X('mixed','C1 · Core','Carry: Mixed Carry','1 KB über Kopf, 1 KB hängend, nach der Hälfte wechseln. Zeit pro Seite.','time',20,30,{pl:'F',side:1,kgTxt:'2 × 10 kg'}),
+X('mixed','C1 · Core','Carry: Mixed Carry','1 KB über Kopf, 1 KB hängend, nach der Hälfte wechseln. Zeit pro Seite.','time',20,30,{pl:'F',side:1,kgTxt:'2 × 8 kg'}),
 X('rot','C2 · Core','Rotation: Kabel-Rotation stehend','Zugturm Brusthöhe, explosiv wegdrehen, 2 s zurück. Wdh '+S,'stack',8,8,{pl:'T',side:1,small:1}),lc(12,15)],
 2:[ply('Split Jumps','Im Ausfallschritt springen, Beine in der Luft wechseln.','3 × 4 / Seite','S'),rdl(8,12),cp(8,12),
 X('cossack','B1 · Accessory','Lunge: Cossack Squat','1 KB vor der Brust, tief seitlich auf ein Bein. Wdh '+S,'kb',6,8,{pl:'F',side:1}),
@@ -268,9 +268,9 @@ return !canEmbed()?'<a class="vid" target="_blank" rel="noopener" href="https://
 const canEmbed=()=>!inClaude()&&/^http/.test(location.protocol);
 const ytFrame=(v,t,auto)=>'<iframe class="yt" title="Trainingsvideo" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/'+v+'?playsinline=1&amp;rel=0&amp;enablejsapi=1'+(auto?'&amp;autoplay=1':'')+(t?'&amp;start='+t:'')+'"></iframe>';
 function dayVideo(d){const v=ytId(DAYVID[d]);if(!v)return '';return canEmbed()?ytFrame(v,ytT(DAYVID[d])):'<a class="vid" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+v+'">Aufwärmvideo auf YouTube ansehen</a>'}
-// Vorhandene Kettlebells: einmal 12 kg, zweimal 10 kg. Übungen mit zwei Kettlebells gehen also nur mit 10 kg.
-const KB=[10,12],TWO=['curtsy'],OVER=['hkkb','pushpress'],SLOW='3 s absenken und unten 1 s Pause';
-const kbs=it=>TWO.includes(it.id)?[10]:KB,kbUp=(it,k)=>kbs(it).find(x=>x>k),kbDown=(it,k)=>[...kbs(it)].reverse().find(x=>x<k);
+// Vorhandene Kettlebells: einmal 12 kg, zweimal 8 kg. Übungen mit zwei Kettlebells gehen also nur mit 8 kg.
+const KB=[8,12],TWO=['curtsy'],OVER=['hkkb','pushpress'],SLOW='3 s absenken und unten 1 s Pause';
+const kbs=it=>TWO.includes(it.id)?[8]:KB,kbUp=(it,k)=>kbs(it).find(x=>x>k),kbDown=(it,k)=>[...kbs(it)].reverse().find(x=>x<k);
 const PLN={S:'sagittal',F:'frontal',T:'transversal',alle:'alle Ebenen'};
 // Weitere Runden nach Woche 12 sind vorbereitet, aber ausgeschaltet. Mit RUNDEN=true ist Woche 13 = Runde 2, Woche 1; Einträge behalten ihren Schlüssel.
 const RUNDEN=false;
@@ -331,7 +331,7 @@ const n=setsFor(it,w),p=prevFor(it.id,w),s=suggest(it,w,p);
 let rows='';for(let i=0;i<n;i++){const v=L[i]||{};
 if(it.t==='time')rows+='<div class="row one"><span>Satz '+(i+1)+'</span>'+inp(it.id,i,'sec',v.sec,s&&s.sec,'s','numeric')+'</div>';
 else if(it.t==='bw')rows+='<div class="row one"><span>Satz '+(i+1)+'</span>'+inp(it.id,i,'r',v.r,it.r[1],'Wdh','numeric')+'</div>';
-else rows+='<div class="row"><span>Satz '+(i+1)+'</span>'+inp(it.id,i,'kg',v.kg,s&&s.kg!=null?s.kg:(it.t==='kb'?10:''),'kg','decimal')+inp(it.id,i,'r',v.r,rng(it),'Wdh','numeric')+'</div>'}
+else rows+='<div class="row"><span>Satz '+(i+1)+'</span>'+inp(it.id,i,'kg',v.kg,s&&s.kg!=null?s.kg:(it.t==='kb'?8:''),'kg','decimal')+inp(it.id,i,'r',v.r,rng(it),'Wdh','numeric')+'</div>'}
 const canApply=s&&(s.kg!=null||s.sec!=null);
 return '<article class="card">'+head+'<p class="tgt">'+n+' × '+rng(it)+(it.t==='time'?' s':'')+(it.side?' / Seite':'')+(it.kgTxt?' <span class="g">· '+esc(it.kgTxt)+'</span>':'')+'</p><p class="how">'+esc(it.g)+'</p>'+video(it)+
 '<p class="prev">'+(p?'Zuletzt ('+(DRE.test(p.date)?de(p.date):lab(p.w))+'): <b>'+esc(fmtSets(it,p.sets))+'</b>':'Noch keine früheren Einträge')+'</p>'+
