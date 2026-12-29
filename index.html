@@ -82,7 +82,7 @@ ol.mob{margin:8px 0 0;padding-left:20px;font-size:14px;color:var(--mut)}
 .log{width:100%;border-collapse:collapse;font-size:14px;margin:2px 0 14px}.log th{font-weight:500;font-size:13px;color:var(--mut);text-align:right;padding:6px 0 4px 6px;vertical-align:bottom}.log td{text-align:right;padding:7px 0 7px 6px;border-top:1px solid var(--ln);white-space:nowrap}.log th:first-child,.log td:first-child{text-align:left;padding-left:4px}.log td b{font-weight:600}.log small{display:block;font-size:13px}
 #hrd{margin-top:14px}#hrd:empty{display:none}.tip{font-size:14px;color:var(--mut);margin:12px 0 2px}
 .leg{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:2px 10px;align-items:center;width:100%;min-height:44px;padding:6px 4px;border:0;border-bottom:1px solid var(--ln);background:transparent;color:var(--ink);font:500 15px/1.35 Inter,sans-serif;text-align:left}
-button.leg{cursor:pointer}button.leg[aria-pressed=true]{background:var(--sf);border-radius:8px}.leg i{width:14px;height:14px;border-radius:50%}.leg .num{font-size:18px;font-weight:600;white-space:nowrap}.leg .dl{grid-column:2/4}
+button.leg{cursor:pointer}button.leg[aria-pressed=true]{background:var(--sf);border-radius:8px}.leg i{width:14px;height:14px;border-radius:50%;background:var(--k)}.leg i.re{background:transparent;border:3px solid var(--k)}.leg i.os{border-radius:2px;opacity:.55}.und{font-size:15px;margin:8px 4px}.und b{white-space:nowrap}.row>span b{display:block;color:var(--ink);font-weight:600}.row.re+.row{margin-top:10px}.sug .se{display:block}.sug .se+.se{margin-top:4px}.zs{flex-basis:100%;display:flex;flex-wrap:wrap;gap:2px 12px}.dl em{font-style:normal;color:var(--ink);font-weight:600}.leg .num{font-size:18px;font-weight:600;white-space:nowrap}.leg .dl{grid-column:2/4}
 .step{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}.step .arr{width:44px;height:44px;border-radius:12px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);font-size:22px;cursor:pointer}.step .arr:disabled{opacity:.35}
 .hist h3{margin:22px 0 2px}
 .vid{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:12px;border-radius:10px;border:1px solid var(--pc);background:transparent;color:var(--pc);font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer}
@@ -130,7 +130,7 @@ iframe.yt{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:10px
 <div class="seg" role="group" aria-label="Ansicht"><button id="vT" aria-pressed="true">Training</button><button id="vH" aria-pressed="false">Verlauf</button></div></header>
 <section class="board" aria-label="12 Wochen Übersicht"><div class="seg" id="rounds" role="group" aria-label="Runde"></div><div class="phases" id="phases"></div><div class="grid" id="grid"></div><div class="wkl" id="wkl"></div><p class="legend">Zeilen = Tag 1–3 · gefüllt = abgeschlossen · tippen zum Springen</p></section>
 <main id="main"></main>
-<p class="foot">12-Wochen-Plan für Finnlo Autark 2600. Vorschläge folgen der doppelten Progression: erst alle Sätze am oberen Ende der Wiederholungen, dann +5 kg (ein Stein).<br>Version vom 28.12.2026, 19:16 Uhr</p>
+<p class="foot">12-Wochen-Plan für Finnlo Autark 2600. Vorschläge folgen der doppelten Progression: erst alle Sätze am oberen Ende der Wiederholungen, dann +5 kg (ein Stein).<br>Version vom 29.12.2026, 10:45 Uhr</p>
 </div>
 <div id="tr" role="dialog" aria-modal="true" aria-label="Training" hidden>
 <div class="th"><b class="num" id="tc" aria-live="polite"></b><button data-tr="x">Schließen</button></div>
@@ -207,14 +207,14 @@ const sq=(l,h)=>X('sq','A1 · Compound','Squat: Kabel-Back-Squat','Unterer Zug, 
 const row=(l,h)=>X('row','A2 · Compound','Pull (H): Vorgebeugtes Kabelrudern','Unterer Zug + Curlstange, Oberkörper ca. 45° vorgebeugt, Stange zum Bauchnabel.','stack',l,h,{pl:'S'});
 const rdl=(l,h)=>X('rdl','A1 · Compound','Hinge: Kabel-RDL','Unterer Zug + Curlstange, auf der Trittplatte, Knie leicht gebeugt, Hüfte nach hinten. Alternative: Cable Pull-Through (Zugturm unten, Seil zwischen den Beinen, Rücken zum Turm).','stack',l,h,{pl:'S'});
 const cp=(l,h)=>X('cp','A2 · Compound','Push (H): Brustpresse','Drückmodul im Bankdrück-Modus, Griffe auf Brustbeinhöhe, Ellenbogen nicht durchstrecken.','stack',l,h,{pl:'S'});
-const ss=(l,h)=>X('ss','A1 · Compound','Lunge: Kabel-Split-Squat','Unterer Zug + Curlstange vor den Schultern, Schrittstellung über der Trittplatte. Wdh pro Seite – schwächere Seite eintragen.','stack',l,h,{pl:'S',side:1});
+const ss=(l,h)=>X('ss','A1 · Compound','Lunge: Kabel-Split-Squat','Unterer Zug + Curlstange vor den Schultern, Schrittstellung über der Trittplatte. Wdh pro Seite.','stack',l,h,{pl:'S',side:1});
 const lat=(l,h)=>X('lat','A2 · Compound','Pull (V): Latziehen','Latzugstange, Oberschenkel unter dem Polster, Stange zur oberen Brust.','stack',l,h,{pl:'S'});
 const ab=(l,h,g)=>X('abtr','C1 · Core','Bauch: Bauchtrainer',g,'stack',l,h,{pl:'S'});
 const bk=(l,h,g)=>X('backtr','C2 · Core','Rücken: Rückentrainer',g,'stack',l,h,{pl:'S'});
 const lc=(l,h)=>X('legcurl','Finisher (optional)','Beinbeuger sitzend','Beincurler.','stack',l,h,{pl:'S'});
 const le=(l,h)=>X('legext','Finisher (optional)','Beinstrecker','Beincurler.','stack',l,h,{pl:'S'});
 const fly=(l,h)=>X('fly','Finisher (optional)','Butterfly','Drückmodul im Butterfly-Modus.','stack',l,h,{pl:'S'});
-const S='/ Seite – schwächere Seite eintragen.';
+const S='pro Seite.';
 // Bisheriger Plan: bleibt für alte Einträge erhalten (Anzeige, Verlauf, Excel, Sicherung). Nicht löschen.
 const ALT={
 1:{1:[ply('Lateral Hop & Stick','Einbeinig seitlich springen, Landung 2 s halten.','3 × 3 / Seite','F'),sq(6,8),row(6,8),
@@ -265,15 +265,15 @@ const PLAN={},FRUEHER=[];
 {const Y=(id,b,n,g,r,img,o)=>X(id,b,n,g,'stack',r[0],r[1],{pl:'S',img,...o}),J=(n,g,txt,pl,img)=>({...ply(n,g,txt,pl),b:'Aufwärmen · Sprünge',img});
 const R={1:[8,12],2:[8,12],3:[10,15]},SEIL='Trizepsseil am unteren Zug, Rücken zum Turm. Das Seil liegt hinter dem Kopf auf den Schultern (Handtuch als Polster), die Hände halten beide Enden. ';
 const E={
-csq:r=>Y('csq','Kabel unten · Stange','Squat: Cable Squat','Zugturm ganz unten, Curlstange, Blick zum Turm. Stange mit gebeugten Armen dicht vor dem Bauch halten. In die Hocke gehen, Fersen bleiben am Boden, Rücken gerade, wieder aufstehen.',r,'csq'),
-kick:r=>Y('kick','Kabel unten · Fußschlaufe','Hinge: Glute Kickback','Zugturm ganz unten, Schlaufe am Knöchel, Blick zum Turm und festhalten. Bein nach hinten führen und den Po anspannen, langsam zurück. Der Rücken bleibt ruhig. Wdh '+S,r,'kick',{side:1,small:1}),
+csq:r=>Y('csq','Kabel unten · Stange','Squat: Cable Squat','Zugturm ganz unten, Curlstange, Blick zum Turm. Stange mit gebeugten Armen dicht vor der Brust halten, sie bleibt die ganze Zeit dort. In die Hocke gehen, Fersen bleiben am Boden, Rücken gerade, wieder aufstehen.',r,'csq'),
+kick:r=>Y('kick','Kabel unten · Fußschlaufe','Hinge: Glute Kickback','Zugturm ganz unten, Schlaufe am Knöchel, Blick zum Turm und festhalten. Bein nach hinten führen und den Po anspannen, langsam zurück. Der Rücken bleibt ruhig. Wdh '+S,r,'kick',{side:1,li:'linkes Bein bewegt sich',small:1}),
 rcrunch:r=>Y('rcrunch','Core','Bauch: Reverse Crunch am Kabel','Zugturm ganz unten, Schlaufe an den Füßen. Auf den Rücken legen, Füße zum Turm, Knie gebeugt. Knie zur Brust ziehen, bis sich das Becken leicht vom Boden hebt, langsam zurück.',r,'rcrunch',{sets:2,small:1}),
-chop:r=>Y('chop','Kabel oben · Einzelgriff','Rotation: Wood Chop','Zugturm oben, seitlich zum Turm, Griff mit beiden Händen. Schräg nach unten zur anderen Hüfte ziehen, der Oberkörper dreht mit. Langsam zurück. Wdh '+S,r,'chop',{pl:'T',sets:2,side:1,small:1}),
-rot:r=>Y('rot','Kabel Brusthöhe · Einzelgriff','Rotation: Cable Twist','Zugturm auf Brusthöhe, seitlich zum Turm, Griff mit beiden Händen und fast gestreckten Armen halten. Oberkörper vom Turm wegdrehen, langsam zurück. Wdh '+S,r,'rot',{pl:'T',sets:2,side:1,small:1}),
-lift:r=>Y('lift','Kabel unten · Einzelgriff','Rotation: Reverse Wood Chop','Zugturm ganz unten, seitlich zum Turm, Griff mit beiden Händen. Schräg nach oben über die andere Schulter ziehen, der Oberkörper dreht mit. Langsam zurück. Wdh '+S,r,'lift',{pl:'T',sets:2,side:1,small:1}),
-legextein:r=>Y('legextein','Beine','Squat: Beinstrecker einbeinig','Auf den Sitz, Rundpolster vorne auf dem Schienbein. Das Knie liegt auf Höhe der Drehachse. Ein Bein strecken, langsam zurück, das andere bleibt unten. Wdh '+S,r,'legextein',{side:1,small:1}),
-csplit:r=>Y('csplit','Kabel unten · Stange','Lunge: Cable Split Squat','Zugturm ganz unten, Curlstange, Blick zum Turm. Stange dicht vor dem Bauch halten. Großer Schritt, gerade nach unten, bis das hintere Knie fast den Boden berührt, wieder hoch. Erst alle Wdh einer Seite. Wdh '+S,r,'csplit',{side:1,small:1}),
-clunge:r=>Y('clunge','Kabel unten · Stange','Lunge: Ausfallschritt am Kabel','Zugturm ganz unten, Curlstange, Blick zum Turm. Stange dicht vor dem Bauch halten. Aus dem Stand einen großen Schritt nach hinten machen und tief gehen, dann zurück in den Stand. Wdh '+S,r,'clunge',{side:1,small:1}),
+chop:r=>Y('chop','Kabel oben · Einzelgriff','Rotation: Wood Chop','Zugturm oben, seitlich zum Turm, Griff mit beiden Händen. Schräg nach unten zur anderen Hüfte ziehen, der Oberkörper dreht mit. Langsam zurück. Wdh '+S,r,'chop',{pl:'T',sets:2,side:1,li:'linke Körperseite zum Turm',small:1}),
+rot:r=>Y('rot','Kabel Brusthöhe · Einzelgriff','Rotation: Cable Twist','Zugturm auf Brusthöhe, seitlich zum Turm, Griff mit beiden Händen und fast gestreckten Armen halten. Oberkörper vom Turm wegdrehen, langsam zurück. Wdh '+S,r,'rot',{pl:'T',sets:2,side:1,li:'linke Körperseite zum Turm',small:1}),
+lift:r=>Y('lift','Kabel unten · Einzelgriff','Rotation: Reverse Wood Chop','Zugturm ganz unten, seitlich zum Turm, Griff mit beiden Händen. Schräg nach oben über die andere Schulter ziehen, der Oberkörper dreht mit. Langsam zurück. Wdh '+S,r,'lift',{pl:'T',sets:2,side:1,li:'linke Körperseite zum Turm',small:1}),
+legextein:r=>Y('legextein','Beine','Squat: Beinstrecker einbeinig','Auf den Sitz, Rundpolster vorne auf dem Schienbein. Das Knie liegt auf Höhe der Drehachse. Ein Bein strecken, langsam zurück, das andere bleibt unten. Wdh '+S,r,'legextein',{side:1,li:'linkes Bein streckt',small:1}),
+csplit:r=>Y('csplit','Kabel unten · Stange','Lunge: Cable Split Squat','Zugturm ganz unten, Curlstange, Blick zum Turm. Stange mit gebeugten Armen dicht vor der Brust halten, sie bleibt die ganze Zeit dort. Großer Schritt, gerade nach unten, bis das hintere Knie fast den Boden berührt, wieder hoch. Erst alle Wdh einer Seite. Wdh '+S,r,'csplit',{side:1,li:'linkes Bein vorne',small:1}),
+clunge:r=>Y('clunge','Kabel unten · Stange','Lunge: Ausfallschritt am Kabel','Zugturm ganz unten, Curlstange, Blick zum Turm. Stange mit gebeugten Armen dicht vor der Brust halten, sie bleibt die ganze Zeit dort. Aus dem Stand einen großen Schritt nach hinten machen und tief gehen, dann zurück in den Stand. Wdh '+S,r,'clunge',{side:1,li:'linkes Bein vorne',small:1}),
 rdl:r=>Y('rdl','Kabel unten · Stange','Hinge: Rumänisches Kreuzheben am Kabel','Zugturm ganz unten, Curlstange, Blick zum Turm. Knie leicht gebeugt lassen, Hüfte nach hinten schieben, Rücken gerade. Dann die Hüfte nach vorn bringen und aufrichten.',r,'rdl'),
 sq:r=>Y('sq','Frei am Kabel','Squat: Squat mit Trizepsseil',SEIL+'In die Hocke gehen, Fersen bleiben am Boden, wieder aufstehen.',r,'sq'),
 srow:r=>Y('srow','Rücken','Pull: Rudern sitzend','Unterer Zug + Curlstange. Auf den Boden setzen, Füße gegen das Gerät, Knie leicht gebeugt. Stange zum Bauch ziehen, Oberkörper bleibt aufrecht und ruhig.',r,'srow'),
@@ -298,13 +298,12 @@ abtr:r=>Y('abtr','Core','Bauch: Bauchtrainer','Ab & Back-Trainer, Rolle auf Brus
 backtr:r=>Y('backtr','Core','Rücken: Rückentrainer','Ab & Back-Trainer, Rolle auf Höhe der Schulterblätter, Füße auf der Trittplatte. Langsam nach hinten, nur bis der Rücken in einer Linie mit den Beinen ist.',r,'backtr',{sets:2})};
 const SP={1:{1:'hop',2:'jump',3:'t90'},2:{1:'skater',2:'broad',3:'t180'},3:{1:'bounds',2:'splitj',3:'t180x'}};
 // Reihenfolge nach Kabelposition und Griff, damit am Gerät wenig umgebaut werden muss
-// Vorspannung: steht bei jeder Übung mit Gewicht unter der Erklärung
+// Vorspannung: nur bei Übungen am Kabelzug, an den Geräten hilft sie kaum
 const ab=' Zwischen den Wdh nicht ganz ablegen.',straff='bis das Seil straff ist und das Gewicht leicht abhebt.';
 const VS={csq:'Einen Schritt vom Turm weg gehen, '+straff+ab,csplit:'Erst einen Schritt vom Turm weg gehen, '+straff+ab,clunge:'Erst einen Schritt vom Turm weg gehen, '+straff+ab,rdl:'So weit vom Turm weg stehen, dass das Seil auch unten straff bleibt.'+ab,
 pullthr:'Ein bis zwei Schritte vom Turm weg gehen, bis das Seil auch gebeugt straff ist.'+ab,kick:'So weit weg stehen, dass das Seil schon neben dem Standbein straff ist.'+ab,rcrunch:'So weit weg legen, dass das Seil schon am Start straff ist.'+ab,
 chop:'Einen Schritt seitlich vom Turm weg gehen, '+straff+ab,rot:'Einen Schritt seitlich vom Turm weg gehen, '+straff+ab,lift:'Einen Schritt seitlich vom Turm weg gehen, '+straff+ab,
-lat:'Stange beim Hinsetzen mit nach unten nehmen, dann ist das Gewicht schon oben leicht angehoben.'+ab,cp:'Das Gewicht schon vor der ersten Wdh leicht anheben.'+ab};
-for(const i of['fly','legextein','legcurl','abtr','backtr'])VS[i]=VS.cp;
+lat:'Stange beim Hinsetzen mit nach unten nehmen, dann ist das Gewicht schon oben leicht angehoben.'+ab};
 for(const i in VS){const f=E[i];E[i]=r=>({...f(r),vs:VS[i]})}
 const T2=['pullthr','rot','lat','legextein','fly','abtr','backtr'],T1b=['csq','kick','rcrunch','chop','lat','cp','backtr'],T3b=['clunge','rdl','lift','lat','cp','abtr','backtr'];
 const TAG={1:{1:['csq','kick','chop','lat','cp','abtr','backtr'],2:T2,3:['csplit','lift','lat','legcurl','cp','abtr','backtr']},2:{1:T1b,2:T2,3:T3b},3:{1:T1b,2:T2,3:T3b}};
@@ -336,9 +335,14 @@ const D3=new Set(["csq","csplit","clunge","rdl","pullthr","chop","lift","rot","k
 function bild(it){if(D3.has(it.img))return'<div class="bild d3">'+[1,2].map(i=>'<div><img src="bilder/'+it.img+'-'+i+'.webp" width="640" height="640" decoding="async" alt="'+esc(short(it))+(i>1?', Ende':', Start')+'"><span>'+(i>1?'Ende':'Start')+'</span></div>').join('')+'</div>';const B=BILD[it.img];return B?'<div class="bild" role="img" aria-label="Zeichnung: '+esc(short(it))+', Start und Ende">'+B.map((x,i)=>'<div><svg viewBox="0 0 200 190" aria-hidden="true">'+x+'</svg><span>'+(i?'Ende':'Start')+'</span></div>').join('')+'</div>':''}
 // Ein Training, das noch mit Übungen aus dem bisherigen Plan eingetragen wurde, wird auch so angezeigt
 const ids=P=>new Set(Object.values(P).flatMap(x=>Object.values(x)).flat().map(it=>it.id)),NEW=new Set([...ids(PLAN),...FRUEHER.map(x=>x.id)]),WEG=[...ids(ALT)].filter(i=>!NEW.has(i));
-const alt=(w,d)=>{const E=(logs[key(w,d)]||{}).ex;return !!E&&WEG.some(i=>Array.isArray(E[i])&&E[i].some(valid))};
+const alt=(w,d)=>{const E=(logs[key(w,d)]||{}).ex;return !!E&&WEG.some(i=>irgend(E,i))};
 // Eingetragene Übungen, die an diesem Tag nicht mehr im Plan sind, bleiben in diesem Training stehen (vor Bauch und Rücken)
-const items=(w,d)=>{if(alt(w,d))return[MOBIT,...ALT[ph(w)][d]];const I=PLAN[ph(w)][d],E=(logs[key(w,d)]||{}).ex||{},mehr=[...FRUEHER,...[1,2,3].flatMap(x=>PLAN[ph(w)][x])].filter((it,i,A)=>it.t!=='check'&&A.findIndex(x=>x.id===it.id)===i&&!I.some(x=>x.id===it.id)&&Array.isArray(E[it.id])&&E[it.id].some(valid));
+// Einseitige Übungen: Einträge je Seite unter id+'li' und id+'re'. Unter id allein stehen frühere Einträge ohne Seite.
+const LR=[['li','links'],['re','rechts']],ZW=it=>!!it.side&&it.t!=='check',hat=(E,i)=>Array.isArray(E[i])&&E[i].some(valid);
+const nurAlt=(E,it)=>hat(E,it.id)&&!LR.some(([x])=>hat(E,it.id+x)),irgend=(E,i)=>['','li','re'].some(x=>hat(E,i+x));
+// Teile einer Übung in diesem Training: [Schlüssel, Seite]. Ein Training, das noch ohne Seite eingetragen wurde, bleibt so.
+const teile=(it,w,d)=>ZW(it)&&!nurAlt((logs[key(w,d)]||{}).ex||{},it)?LR.map(([x,n])=>[it.id+x,n]):[[it.id,'']];
+const items=(w,d)=>{if(alt(w,d))return[MOBIT,...ALT[ph(w)][d]];const I=PLAN[ph(w)][d],E=(logs[key(w,d)]||{}).ex||{},mehr=[...FRUEHER,...[1,2,3].flatMap(x=>PLAN[ph(w)][x])].filter((it,i,A)=>it.t!=='check'&&A.findIndex(x=>x.id===it.id)===i&&!I.some(x=>x.id===it.id)&&irgend(E,it.id));
 let n=I.length;while(I[n-1].b==='Core')n--;return[MOBIT,...I.slice(0,n),...mehr,...I.slice(n)]};
 const setsFor=(it,w)=>it.sets||(it.b.startsWith('C')?3:it.b.startsWith('Finisher')?2:ph(w)===1?3:(wk(w)===5||wk(w)===9)?2:3);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -363,7 +367,7 @@ function addDates(){for(const k in logs){const E=logs[k];if(E&&!DRE.test(E.date)
 function stamp(E){const on=E.done||has(E);if(on&&!DRE.test(E.date))E.date=today();else if(!on&&!E.dm&&E.date===today())delete E.date}
 function dateField(k){const v=(logs[k]||{}).date;return '<label class="dt">Datum <b>'+(DRE.test(v)?de(v):'wird beim ersten Eintrag gesetzt')+'</b> <u>ändern</u><input type="date" data-date="'+k+'" max="'+today()+'" value="'+(DRE.test(v)?v:'')+'" aria-label="Trainingsdatum ändern"></label>'}
 function valid(s){return s&&(num(s.r)!=null||num(s.sec)!=null)}
-function prevFor(id,w,dd=1){for(let ww=w;ww>=1;ww--)for(let d=ww===w?dd-1:3;d>=1;d--){const L=((logs[key(ww,d)]||{}).ex||{})[id];if(L&&L.some(valid))return{w:ww,date:logs[key(ww,d)].date,sets:L.filter(valid)}}return null}
+function prevFor(id,w,dd=1){for(let ww=w;ww>=1;ww--)for(let d=ww===w?dd-1:3;d>=1;d--){const L=((logs[key(ww,d)]||{}).ex||{})[id];if(L&&L.some(valid))return{w:ww,d,date:logs[key(ww,d)].date,sets:L.filter(valid)}}return null}
 function fmtSets(it,sets){if(it.t==='time')return sets.map(s=>num(s.sec)+' s').join(' · ');
 const reps=sets.map(s=>num(s.r)??'–').join(' · ');if(it.t==='bw')return reps+' Wdh';
 const kgs=[...new Set(sets.map(s=>num(s.kg)))];return kgs.length===1&&kgs[0]!=null?kgs[0]+' kg × '+reps:sets.map(s=>(num(s.kg)??'?')+'×'+(num(s.r)??'–')).join(' · ')}
@@ -385,19 +389,25 @@ if(allHi)return u?{txt:'Alle Sätze bei '+hi+' → <b>'+u+' kg</b>, wieder bei '
 if(below*2>=reps.length&&n&&top>=12)return{txt:'<b>'+n+' kg</b> nehmen, bis '+lo+' Wdh in jedem Satz klappen.',kg:n}}
 if(allHi)return{txt:it.t==='kb'?'Alle Sätze bei '+hi+': erschweren, '+SLOW+'.':'Alle Sätze bei '+hi+': erschweren (Füße erhöht, 3 s runter).',kg:top||null};
 return{txt:(it.t==='kb'&&top?'<b>'+top+' kg</b>, ':'')+'Ziel: '+tgt+' Wdh.',kg:top||null}}
-function inp(id,i,f,v,ph_,unit,mode){return '<label class="f"><input data-ex="'+id+'" data-i="'+i+'" data-f="'+f+'" inputmode="'+mode+'" autocomplete="off" value="'+(v==null?'':esc(v))+'" placeholder="'+esc(ph_??'')+'" aria-label="'+unit+' Satz '+(i+1)+'"><i>'+unit+'</i></label>'}
+function vor(it,w,d){const T=teile(it,w,d),R=T.map(([id,n])=>{const p=prevFor(id,w,d)||(n?prevFor(it.id,w,d):null);return{id,n,p,s:suggest(it,w,p)}});
+if(R.length===2&&R.every(x=>x.p&&x.s&&x.s.kg!=null)){const top=x=>Math.max(...x.p.sets.map(q=>num(q.kg)||0)),a=R.map(x=>({t:top(x),k:x.s.kg}));R.forEach((x,i)=>{const o=a[1-i],m=a[i];if(m.k>m.t&&m.k>Math.max(o.t,o.k))x.s={txt:'<b>'+m.t+' kg</b> halten, bis '+R[1-i].n+' aufgeholt hat.',kg:m.t}})}return R}
+function inp(id,i,f,v,ph_,unit,mode,se=''){return '<label class="f"><input data-ex="'+id+'" data-i="'+i+'" data-f="'+f+'" inputmode="'+mode+'" autocomplete="off" value="'+(v==null?'':esc(v))+'" placeholder="'+esc(ph_??'')+'" aria-label="'+unit+' Satz '+(i+1)+(se&&' '+se)+'"><i>'+unit+'</i></label>'}
 function card(it,w,d){const k=key(w,d),L=((logs[k]||{}).ex||{})[it.id]||[];
 const head='<div class="ch"><span class="blk">'+esc(it.b)+'</span><span class="pl">'+esc(PLN[it.pl]||'')+'</span></div><h3>'+esc(it.n)+'</h3>';
 if(it.t==='check'){const on=!!L[0];return '<article class="card">'+head+'<p class="tgt">'+esc(it.txt)+'</p>'+bild(it)+(it.g?'<p class="g">'+esc(it.g)+'</p>':'')+(it.id==='mob'?dayVideo(d)+'<ol class="mob">'+MOB.map(m=>'<li>'+esc(m)+'</li>').join('')+'</ol>':'')+(it.id==='mob'?'':video(it))+'<button class="chk" data-chk="'+it.id+'" aria-pressed="'+on+'">'+(on?'Erledigt':'Als erledigt markieren')+'</button></article>'}
-const n=setsFor(it,w),p=prevFor(it.id,w,d),s=suggest(it,w,p);
-let rows='';for(let i=0;i<n;i++){const v=L[i]||{};
-if(it.t==='time')rows+='<div class="row one"><span>Satz '+(i+1)+'</span>'+inp(it.id,i,'sec',v.sec,s&&s.sec,'s','numeric')+'</div>';
-else if(it.t==='bw')rows+='<div class="row one"><span>Satz '+(i+1)+'</span>'+inp(it.id,i,'r',v.r,it.r[1],'Wdh','numeric')+'</div>';
-else rows+='<div class="row"><span>Satz '+(i+1)+'</span>'+inp(it.id,i,'kg',v.kg,s&&s.kg!=null?s.kg:(it.t==='kb'?8:''),'kg','decimal')+inp(it.id,i,'r',v.r,rng(it),'Wdh','numeric')+'</div>'}
-const canApply=s&&(s.kg!=null||s.sec!=null);
+const n=setsFor(it,w),V=vor(it,w,d),E=(logs[k]||{}).ex||{},two=V.length>1;
+let rows='';for(let i=0;i<n;i++)for(const{id,n:se,s}of V){const v=(E[id]||[])[i]||{},lb='<span>Satz '+(i+1)+(se?'<b>'+se+'</b>':'')+'</span>',c=se===LR[1][1]?' re':'';
+if(it.t==='time')rows+='<div class="row one'+c+'">'+lb+inp(id,i,'sec',v.sec,s&&s.sec,'s','numeric',se)+'</div>';
+else if(it.t==='bw')rows+='<div class="row one'+c+'">'+lb+inp(id,i,'r',v.r,it.r[1],'Wdh','numeric',se)+'</div>';
+else rows+='<div class="row'+c+'">'+lb+inp(id,i,'kg',v.kg,s&&s.kg!=null?s.kg:(it.t==='kb'?8:''),'kg','decimal',se)+inp(id,i,'r',v.r,rng(it),'Wdh','numeric',se)+'</div>'}
+const canApply=V.some(({s})=>s&&(s.kg!=null||s.sec!=null)),gr=t=>t[0].toUpperCase()+t.slice(1),pv=({p})=>'Zuletzt ('+(DRE.test(p.date)?de(p.date):lab(p.w))+')',
+gl=two&&V[0].p===V[1].p||two&&V[0].p&&V[1].p&&pv(V[0])===pv(V[1]),alleP=V.some(x=>x.p),gs=two&&V[0].s&&V[1].s&&V[0].s.txt===V[1].s.txt,
+wert=x=>x.p?esc(fmtSets(it,x.p.sets)):'–',ohne=two&&V.some(x=>x.p&&!hat((logs[key(x.p.w,x.p.d)]||{}).ex||{},x.id));
+const zul=!alleP?'Noch keine früheren Einträge':!two?pv(V[0])+': <b>'+wert(V[0])+'</b>':ohne&&gl&&wert(V[0])===wert(V[1])?pv(V[0])+', noch ohne Seite: <b>'+wert(V[0])+'</b>':gl?pv(V[0])+':<br>links <b>'+wert(V[0])+'</b><br>rechts <b>'+wert(V[1])+'</b>':V.map(x=>gr(x.n)+' '+(x.p?pv(x)+': <b>'+wert(x)+'</b>':'noch keine Einträge')).join('<br>');
+const sug=!two||gs?V[0].s&&(two?'Beide Seiten: ':'')+V[0].s.txt:V.filter(x=>x.s).map(x=>'<span class="se">'+gr(x.n)+': '+x.s.txt+'</span>').join('');
 return '<article class="card">'+head+'<p class="tgt">'+n+' × '+rng(it)+(it.t==='time'?' s':'')+(it.side?' / Seite':'')+(it.kgTxt?' <span class="g">· '+esc(it.kgTxt)+'</span>':'')+'</p>'+bild(it)+'<p class="how">'+esc(it.g)+'</p>'+(it.vs?'<p class="how"><b>Vorspannung:</b> '+esc(it.vs)+'</p>':'')+video(it)+
-'<p class="prev">'+(p?'Zuletzt ('+(DRE.test(p.date)?de(p.date):lab(p.w))+'): <b>'+esc(fmtSets(it,p.sets))+'</b>':'Noch keine früheren Einträge')+'</p>'+
-(s?'<div class="sug"><span>'+s.txt+'</span>'+(canApply?'<button data-apply="'+it.id+'">Übernehmen</button>':'')+'</div>':'')+'<div class="sets">'+rows+'</div></article>'}
+(two&&it.li?'<p class="how"><b>Links</b> heißt: '+esc(it.li)+'.</p>':'')+(ZW(it)&&!two?'<p class="how">Dieses Training wurde noch ohne Seite eingetragen.</p>':'')+'<p class="prev">'+zul+'</p>'+
+(sug?'<div class="sug"><span>'+sug+'</span>'+(canApply?'<button data-apply="'+it.id+'">Übernehmen</button>':'')+'</div>':'')+'<div class="sets">'+rows+'</div></article>'}
 function nextOf(w,d){return d<3?{w,d:d+1}:wk(w)<12?{w:w+1,d:1}:null}
 const lastW=()=>12*Math.max(rounds(),rd(cur.w));
 function renderBoard(){const c=['var(--p1)','var(--p2)','var(--p3)'];
@@ -417,6 +427,9 @@ return '<div class="fin"><h2>'+(r>1?'Runde '+r:'12 Wochen')+' geschafft</h2><p>'
 // Verlauf: pro Übung das schwerste Gewicht je Training
 const KG=[];for(const Q of[PLAN,ALT])for(const p in Q)for(const d in Q[p])for(const it of Q[p][d])if((it.t==='stack'||it.t==='kb')&&!KG.some(x=>x.id===it.id))KG.push(Q===ALT?{...it,weg:1}:it);
 for(const it of FRUEHER)if(!KG.some(x=>x.id===it.id&&!x.weg)){const i=KG.findIndex(x=>x.id===it.id);if(i>=0)KG.splice(i,1);KG.push({...it,weg:1})}
+// Einseitige Übungen: drei Reihen (links, rechts und frühere Einträge ohne Seite), bid = gemeinsame Übung
+KG.splice(0,KG.length,...KG.flatMap(it=>!ZW(it)?[it]:[...LR.map(([x,n])=>({...it,id:it.id+x,bid:it.id,sd:n})),{...it,bid:it.id,sd:'ohne Seite'}]));
+const grp=it=>it.bid||it.id;
 function best(L){const v=L.filter(s=>valid(s)&&num(s.kg)!=null);if(!v.length)return null;const top=Math.max(...v.map(s=>num(s.kg)));return{top,r:Math.max(...v.filter(s=>num(s.kg)===top).map(s=>num(s.r)||0))}}
 function points(id){const a=[];a.miss=0;for(let w=1;w<=MAXW;w++)for(let d=1;d<=3;d++){const k=key(w,d),L=((logs[k]||{}).ex||{})[id];if(!Array.isArray(L)||!L.some(valid))continue;const b=best(L);if(!b){a.miss++;continue}a.push({k,w,date:logs[k].date||'',...b})}
 return a.sort((x,y)=>x.date<y.date?-1:x.date>y.date?1:x.k<y.k?-1:1)}
@@ -428,11 +441,11 @@ function deltas(a,i){if(!i)return '<span>Erstes Training</span>';return '<span>z
 const kgr=p=>String(p.top).replace('.',',')+' kg × '+p.r;
 // Kategorien: aus dem Namen vor dem Doppelpunkt, Finisher nach Muskelgruppe
 const CATS=['Push','Pull','Squat','Hinge','Lunge','Core'],FIN={fly:'Push',revfly:'Pull',legcurl:'Hinge',legext:'Squat'};
-const cat=it=>FIN[it.id]||(/^(Push|Pull|Squat|Hinge|Lunge|Carry)\b/.exec(it.n)||[,'Core'])[1];
-const short=it=>it.n.replace(/^[^:]*: /,'');
+const cat=it=>FIN[grp(it)]||(/^(Push|Pull|Squat|Hinge|Lunge|Carry)\b/.exec(it.n)||[,'Core'])[1];
+const short=it=>it.n.replace(/^[^:]*: /,'')+(it.sd?' · '+it.sd:'');
 let hr=0,hc=null,hk=null,hf=null,ser=[],ses=[];
 // ser = Übungen mit Einträgen (Farbe fest je Übung), ses = Trainings der Kategorie nach Datum
-function load(c){const a=KG.filter(x=>cat(x)===c&&(!x.weg||points(x.id).length)).map((it,i)=>({it,col:'var(--c'+(i%7+1)+')',P:points(it.id)}));ser=a.map(x=>({...x,V:x.P.filter(p=>!hr||rd(p.w)===hr)})).filter(x=>x.V.length);
+function load(c){const a=KG.filter(x=>cat(x)===c&&(!x.weg||points(x.id).length)).map((it,i,A)=>({it,col:'var(--c'+([...new Set(A.map(grp))].indexOf(grp(it))%7+1)+')',P:points(it.id)}));ser=a.map(x=>({...x,V:x.P.filter(p=>!hr||rd(p.w)===hr)})).filter(x=>x.V.length);
 const m={};ser.forEach(x=>x.V.forEach(p=>m[p.k]=p));ses=Object.values(m).filter(p=>!hr||rd(p.w)===hr).sort((x,y)=>x.date<y.date?-1:x.date>y.date?1:x.k<y.k?-1:1);return a.reduce((n,x)=>n+x.P.miss,0)}
 function renderHist(){document.documentElement.style.setProperty('--pc','var(--p'+ph(cur.w)+')');
 if(hr>rounds())hr=0;if(!hc)hc=CATS.find(c=>(load(c),ser.length))||'Push';
@@ -443,24 +456,28 @@ $('main').innerHTML='<div class="hist"><div class="cats" role="group" aria-label
 '<label class="ghost file">Backup-Datei einlesen<input type="file" id="bfile" accept=".json,.txt,application/json,text/plain"></label>'+
 '<label class="tx" for="btext">Oder kopierten Backup-Text hier einfügen:</label><textarea id="btext" autocomplete="off" spellcheck="false"></textarea><button class="ghost" id="bread">Text einlesen</button><span id="bmsg" class="empty" role="status"></span></details>'+ghHtml()+'</div>';histBody()}
 function histBody(){const m=load(hc),note=m?'<p class="empty">'+(m===1?'1 Eintrag fehlt':m+' Einträge fehlen')+' hier, weil keine kg eingetragen sind.</p>':'';hf=null;hk=ses.length?ses[ses.length-1].k:null;plotRO.disconnect();
-$('hb').innerHTML=ses.length?'<div class="ro" id="ro"></div><svg id="plot" role="img"></svg><p class="tip">Tippe auf eine Übung, um alle Trainings zu sehen.</p><div id="lg"></div><h3>Einzelnes Training</h3><div class="step"><button class="arr" data-st="-1" aria-label="Früheres Training">‹</button><div id="hd"></div><button class="arr" data-st="1" aria-label="Späteres Training">›</button></div><div id="hl"></div>'+note:'<p class="empty">Noch keine Einträge mit kg in '+hc+'.</p>'+note;
+$('hb').innerHTML=ses.length?'<div class="ro" id="ro"></div><svg id="plot" role="img"></svg><p class="tip">Tippe auf eine Übung, um alle Trainings zu sehen.'+(ser.some(x=>x.it.sd==='links'||x.it.sd==='rechts')?' Bei einseitigen Übungen: links durchgezogene Linie mit vollem Punkt, rechts gestrichelt mit Ring.':'')+'</p><div id="lg"></div><h3>Einzelnes Training</h3><div class="step"><button class="arr" data-st="-1" aria-label="Früheres Training">‹</button><div id="hd"></div><button class="arr" data-st="1" aria-label="Späteres Training">›</button></div><div id="hl"></div>'+note:'<p class="empty">Noch keine Einträge mit kg in '+hc+'.</p>'+note;
 if(ses.length){$('hd').innerHTML=dateField(hk);plotRO.observe($('plot'));histDraw()}}
 function pick(k){if(k===hk)return;hk=k;$('hd').innerHTML=dateField(hk);histDraw()}
 const mean=v=>v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):null;
-const exRow=(x,i)=>'<i style="background:'+x.col+'"></i><span>'+esc(short(x.it))+'</span><span class="num">'+kgr(x.P[i])+'</span><span class="dl">'+deltas(x.P,i)+'</span>';
+const art=x=>x.it.sd==='rechts'?'re':x.it.sd==='ohne Seite'?'os':'';
+const exRow=(x,i)=>'<i class="'+art(x)+'" style="--k:'+x.col+'"></i><span>'+esc(short(x.it))+'</span><span class="num">'+kgr(x.P[i])+'</span><span class="dl">'+deltas(x.P,i)+'</span>';
 // Alle Trainings einer Übung, neueste zuerst
 const logHtml=x=>'<table class="log"><thead><tr><th scope="col">Datum</th><th scope="col">kg × Wdh</th><th scope="col">zum letzten Mal</th><th scope="col">seit Start</th></tr></thead><tbody>'+x.V.map(p=>{const i=x.P.indexOf(p);return '<tr><td>'+de(p.date)+'</td><td>'+kgr(p)+'</td><td>'+(i?bd(diff(p,x.P[i-1]))+(plus(p,x.P[i-1])&&'<small>'+plus(p,x.P[i-1])+'</small>'):'–')+'</td><td>'+(i?bd(diff(p,x.P[0])):'Start')+'</td></tr>'}).reverse().join('')+'</tbody></table>';
+// Unterschied zwischen links und rechts beim letzten Training beider Seiten
+function unter(x){if(!x.it.sd||x.it.sd==='ohne Seite')return '';const q=n=>ser.find(y=>grp(y.it)===grp(x.it)&&y.it.sd===n),L=q('links'),R=q('rechts');if(!L||!R)return '';const k=[...L.V].reverse().find(p=>R.V.some(r=>r.k===p.k));if(!k)return '';const r=R.V.find(p=>p.k===k.k),g=k.top-r.top,w=k.r-r.r,z=n=>String(Math.round(Math.abs(n)*100)/100).replace('.',',');
+return '<p class="und">Seitenvergleich am '+de(k.date)+': '+(g?(g>0?'links':'rechts')+' <b>'+z(g)+' kg</b> mehr':w?'gleiches Gewicht, '+(w>0?'links':'rechts')+' <b>'+z(w)+' Wdh</b> mehr':'<b>beide Seiten gleich</b>')+'</p>'}
 function histDraw(){const g=ser.map(x=>{const i=x.P.indexOf(x.V[x.V.length-1]);return{p:x.P[i],q:x.P[i-1],s:x.P[0]}}).filter(x=>x.q&&x.q.top>0&&x.s.top>0),lw=Math.max(...ser.flatMap(x=>x.V.map(p=>p.w))),lastOf=w=>{const e=g.filter(x=>x.p.w===w);return{n:e.length,m:mean(e.map(x=>(x.p.top/x.q.top-1)*100))}},l=lastOf(lw).m,v=mean(g.map(x=>(x.p.top/x.s.top-1)*100)),big=(n,t)=>'<div><p class="num"><span class="'+cl(n)+'">'+sg(n)+Math.abs(n)+' %</span></p><p>'+t+'</p></div>';
 const F=ser.find(x=>x.it.id===hf);
 // Vergleich mit dem Durchschnitt der Kategorie; „zum letzten Mal“ mit den Übungen derselben Trainingswoche
 const kz=n=>String(n).replace('.',','),vs=(p,q,A)=>'<p>'+(p.top===q.top?'gleich, '+kz(p.top)+' kg':'von '+kz(q.top)+' auf '+kz(p.top)+' kg')+'</p>'+(A.n<2?'':'<p class="vs">'+hc+' insgesamt <b>'+sg(A.m)+Math.abs(A.m)+'&nbsp;%</b></p>');
 $('ro').className='ro'+(v==null?'':' two');$('ro').innerHTML=v==null?'<p class="num">'+hc+'</p><p>Ab dem zweiten Training einer Übung siehst du hier die Veränderung.</p>':(F?'<p class="who">'+esc(short(F.it))+'</p>':'<p class="who">Durchschnitt aller '+hc+'-Übungen</p>')+(F?(i=>i<1?'<p>Erstes Training, noch kein Vergleich.</p>':[[i-1,'zum letzten Mal',lastOf(F.P[i].w)],[0,'seit Start',{n:g.length,m:v}]].map(([j,t,A])=>{const f=diff(F.P[i],F.P[j]);return '<div><p class="num"><span class="'+cl(f.n)+'">'+f.t+'</span></p><p>'+t+'</p>'+vs(F.P[i],F.P[j],A)+'</div>'}).join(''))(F.P.indexOf(F.V[F.V.length-1])):(l==null?'':big(l,'zum letzten Mal'))+big(v,'seit Start'));
-$('lg').innerHTML=ser.map(x=>{const on=hf===x.it.id;return '<button class="leg" data-leg="'+x.it.id+'" aria-expanded="'+on+'" aria-pressed="'+on+'">'+exRow(x,x.P.indexOf(x.V[x.V.length-1]))+'</button>'+(on?logHtml(x):'')}).join('');
+$('lg').innerHTML=ser.map(x=>{const on=hf===x.it.id;return '<button class="leg" data-leg="'+x.it.id+'" aria-expanded="'+on+'" aria-pressed="'+on+'">'+exRow(x,x.P.indexOf(x.V[x.V.length-1]))+'</button>'+(on?unter(x)+logHtml(x):'')}).join('');
 $('hl').innerHTML=ser.map(x=>{const i=x.P.findIndex(p=>p.k===hk);return i<0?'':'<div class="leg">'+exRow(x,i)+'</div>'}).join('');
 const si=ses.findIndex(p=>p.k===hk);document.querySelector('[data-st="-1"]').disabled=si<=0;document.querySelector('[data-st="1"]').disabled=si>=ses.length-1;plot()}
 const px={l:50,r:40,t:20,b:34};
 const xAt=(i,W)=>ses.length<2?(px.l+W-px.r)/2:px.l+i*(W-px.l-px.r)/(ses.length-1);
-function plot(){const s=$('plot');if(!s||!ses.length)return;const W=s.clientWidth,H=240;if(!W)return;
+function plot(){const hfg=hf&&grp((ser.find(x=>x.it.id===hf)||{it:{}}).it);const s=$('plot');if(!s||!ses.length)return;const W=s.clientWidth,H=240;if(!W)return;
 const v=ser.flatMap(x=>x.V.map(p=>p.top)),mn=Math.min(...v),mx=Math.max(...v),st=[1,2,5,10,20,25,50,100].find(t=>(mx-mn)/t<=5)||200;
 let lo=Math.floor(mn/st)*st,hi=Math.ceil(mx/st)*st;if(lo===hi){lo=Math.max(0,lo-st);hi+=st}
 const y=n=>H-px.b-(n-lo)/(hi-lo)*(H-px.t-px.b),ix={};ses.forEach((p,i)=>ix[p.k]=i);let g='';
@@ -468,7 +485,7 @@ for(let t=lo;t<=hi;t+=st)g+='<line x1="'+px.l+'" x2="'+(W-px.r+10)+'" y1="'+y(t)
 const n=ses.length,step=Math.max(1,Math.ceil((n-1)/Math.max(1,Math.floor((W-px.l-px.r)/84))));
 ses.forEach((p,i)=>{if((n-1-i)%step===0&&p.date)g+='<text x="'+xAt(i,W)+'" y="'+(H-6)+'" text-anchor="middle">'+de(p.date)+'</text>'});
 const sx=xAt(ix[hk],W);g+='<line x1="'+sx+'" x2="'+sx+'" y1="'+px.t+'" y2="'+(H-px.b)+'" stroke="var(--mut)" stroke-dasharray="3 3"/>';
-g+=[...ser].sort((a,b)=>(a.it.id===hf)-(b.it.id===hf)).map(x=>'<g'+(hf&&hf!==x.it.id?' opacity=".18"':'')+'><polyline fill="none" stroke="'+x.col+'" stroke-width="2.5" stroke-linejoin="round" points="'+x.V.map(p=>xAt(ix[p.k],W)+','+y(p.top)).join(' ')+'"/>'+x.V.map(p=>'<circle cx="'+xAt(ix[p.k],W)+'" cy="'+y(p.top)+'" r="'+(p.k===hk?7:4.5)+'" fill="'+x.col+'" stroke="var(--bg)" stroke-width="2"/>').join('')+'</g>').join('');
+g+=[...ser].sort((a,b)=>(a.it.id===hf)-(b.it.id===hf)).map(x=>{const re=x.it.sd==='rechts',o=re?5:x.it.sd==='links'?-5:0,X=p=>xAt(ix[p.k],W)+o;return '<g'+(hf&&hfg!==grp(x.it)?' opacity=".18"':x.it.sd==='ohne Seite'?' opacity=".55"':'')+'><polyline fill="none" stroke="'+x.col+'" stroke-width="2.5" stroke-linejoin="round"'+(re?' stroke-dasharray="6 5"':'')+' points="'+x.V.map(p=>X(p)+','+y(p.top)).join(' ')+'"/>'+x.V.map(p=>'<circle cx="'+X(p)+'" cy="'+y(p.top)+'" r="'+(p.k===hk?7:4.5)+'" '+(re?'fill="var(--bg)" stroke="'+x.col+'" stroke-width="2.5"':'fill="'+x.col+'" stroke="var(--bg)" stroke-width="2"')+'/>').join('')+'</g>'}).join('');
 // Prozent am Punkt: Rückgänge immer, bei gewählter Übung jede Änderung
 ser.filter(x=>!hf||hf===x.it.id).forEach(x=>x.V.forEach(p=>{const i=x.P.indexOf(p);if(!i)return;const f=diff(p,x.P[i-1]);if(!f.n||(f.n>0&&!hf))return;const X=Math.min(W-22,Math.max(px.l+18,xAt(ix[p.k],W))),Y=y(p.top)+(f.n<0?20:-12);g+='<text class="pc '+cl(f.n)+'" x="'+X+'" y="'+Math.min(H-px.b-4,Math.max(11,Y))+'" text-anchor="middle">'+f.t+'</text>'}));
 s.setAttribute('viewBox','0 0 '+W+' '+H);s.setAttribute('aria-label',hc+': Gewicht in kg je Übung von '+de(ses[0].date)+' bis '+de(ses[n-1].date)+', Einzelwerte darunter');s.innerHTML=g}
@@ -487,9 +504,9 @@ const c=(r,v)=>v==null||v===''?'':typeof v==='number'?'<c r="'+r+'"><v>'+v+'</v>
 const last=cn(head.length-1)+(rows.length+1);
 return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>'+wd.map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join('')+'</cols><sheetData><row r="1">'+head.map((h,i)=>t(cn(i)+1,h,1)).join('')+'</row>'+rows.map((r,j)=>'<row r="'+(j+2)+'">'+r.map((v,i)=>c(cn(i)+(j+2),v)).join('')+'</row>').join('')+'</sheetData><autoFilter ref="A1:'+last+'"/></worksheet>'}
 function xlsx(){const A=[],B=[],by=(x,y)=>x.o<y.o?-1:x.o>y.o?1:0;
-for(let w=1;w<=MAXW;w++)for(let d=1;d<=3;d++){const k=key(w,d),E=logs[k];if(!E)continue;const D=E.date||'';items(w,d).forEach((it,n)=>{if(it.t==='check')return;(sets(it,w,d)||[]).forEach((x,i)=>{if(!valid(x))return;
-A.push({o:D+k+String(n).padStart(2,'0')+i,r:[{d:D},...(RUNDEN?[rd(w)]:[]),wk(w),d,PH[ph(w)].n,cat(it),short(it),i+1,num(x.kg),num(x.r),num(x.sec),[it.kgTxt,it.side?'pro Seite':''].filter(Boolean).join(', ')]})})})}
-for(const it of KG){const P=points(it.id);P.forEach((p,i)=>{const q=(a,b)=>b.top>0?{p:a.top/b.top-1}:null;B.push({o:cat(it)+short(it)+p.date+p.k,r:[cat(it),short(it),{d:p.date},...(RUNDEN?[rd(p.w)]:[]),wk(p.w),p.top,p.r,i?q(p,P[i-1]):null,i?p.r-P[i-1].r:null,i?q(p,P[0]):null]})})}
+for(let w=1;w<=MAXW;w++)for(let d=1;d<=3;d++){const k=key(w,d),E=logs[k];if(!E)continue;const D=E.date||'';items(w,d).forEach((it,n)=>{if(it.t==='check')return;for(const[id,se]of ZW(it)?[[it.id,'ohne Angabe'],...LR.map(([x,m])=>[it.id+x,m])]:[[it.id,'']])((E.ex||{})[id]||[]).forEach((x,i)=>{if(!valid(x))return;
+A.push({o:D+k+String(n).padStart(2,'0')+i+se,r:[{d:D},...(RUNDEN?[rd(w)]:[]),wk(w),d,PH[ph(w)].n,cat(it),short(it),se,i+1,num(x.kg),num(x.r),num(x.sec),it.kgTxt||'']})})})}
+for(const it of KG){const P=points(it.id);P.forEach((p,i)=>{const q=(a,b)=>b.top>0?{p:a.top/b.top-1}:null;B.push({o:cat(it)+short(it)+p.date+p.k,r:[cat(it),short({n:it.n}),it.sd==='ohne Seite'?'ohne Angabe':it.sd||'',{d:p.date},...(RUNDEN?[rd(p.w)]:[]),wk(p.w),p.top,p.r,i?q(p,P[i-1]):null,i?p.r-P[i-1].r:null,i?q(p,P[0]):null]})})}
 const X='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',R='http://schemas.openxmlformats.org/officeDocument/2006/relationships',PR='http://schemas.openxmlformats.org/package/2006/',M='http://schemas.openxmlformats.org/spreadsheetml/2006/main',CT='application/vnd.openxmlformats-officedocument.spreadsheetml.';
 const f='<font><sz val="11"/><name val="Calibri"/></font>',xf=(n,o)=>'<xf numFmtId="'+n+'" fontId="'+(o?1:0)+'" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1"/>';
 return zip([['[Content_Types].xml',X+'<Types xmlns="'+PR+'content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="'+CT+'sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="'+CT+'styles+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="'+CT+'worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="'+CT+'worksheet+xml"/></Types>'],
@@ -497,8 +514,8 @@ return zip([['[Content_Types].xml',X+'<Types xmlns="'+PR+'content-types"><Defaul
 ['xl/workbook.xml',X+'<workbook xmlns="'+M+'" xmlns:r="'+R+'"><sheets><sheet name="Fortschritt" sheetId="1" r:id="rId1"/><sheet name="Alle Sätze" sheetId="2" r:id="rId2"/></sheets></workbook>'],
 ['xl/_rels/workbook.xml.rels',X+'<Relationships xmlns="'+PR+'relationships"><Relationship Id="rId1" Type="'+R+'/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="'+R+'/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="'+R+'/styles" Target="styles.xml"/></Relationships>'],
 ['xl/styles.xml',X+'<styleSheet xmlns="'+M+'"><numFmts count="2"><numFmt numFmtId="164" formatCode="dd\\.mm\\.yyyy"/><numFmt numFmtId="165" formatCode="+0%;\\-0%;0%"/></numFmts><fonts count="2">'+f+f.replace('<font>','<font><b/>')+'</fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="4">'+xf(0)+xf(0,1)+xf(164)+xf(165)+'</cellXfs><cellStyles count="1"><cellStyle name="Standard" xfId="0" builtinId="0"/></cellStyles></styleSheet>'],
-['xl/worksheets/sheet1.xml',sheet(['Kategorie','Übung','Datum',...(RUNDEN?['Runde']:[]),'Woche','Schwerstes kg','Wdh damit','kg zum letzten Mal','Wdh zum letzten Mal','kg seit Start'],B.sort(by).map(x=>x.r),[12,42,13,...(RUNDEN?[9]:[]),9,15,12,20,21,15])],
-['xl/worksheets/sheet2.xml',sheet(['Datum',...(RUNDEN?['Runde']:[]),'Woche','Tag','Phase','Kategorie','Übung','Satz','kg','Wdh','Sekunden','Hinweis'],A.sort(by).map(x=>x.r),[13,...(RUNDEN?[9]:[]),9,7,13,12,42,7,8,8,11,24])]])}
+['xl/worksheets/sheet1.xml',sheet(['Kategorie','Übung','Seite','Datum',...(RUNDEN?['Runde']:[]),'Woche','Schwerstes kg','Wdh damit','kg zum letzten Mal','Wdh zum letzten Mal','kg seit Start'],B.sort(by).map(x=>x.r),[12,42,13,13,...(RUNDEN?[9]:[]),9,15,12,20,21,15])],
+['xl/worksheets/sheet2.xml',sheet(['Datum',...(RUNDEN?['Runde']:[]),'Woche','Tag','Phase','Kategorie','Übung','Seite','Satz','kg','Wdh','Sekunden','Hinweis'],A.sort(by).map(x=>x.r),[13,...(RUNDEN?[9]:[]),9,7,13,12,42,13,7,8,8,11,24])]])}
 const plotRO=new ResizeObserver(()=>plot());
 function near(e){const s=$('plot'),b=s.getBoundingClientRect(),x=e.clientX-b.left;let m=0;ses.forEach((p,i)=>{if(Math.abs(xAt(i,b.width)-x)<Math.abs(xAt(m,b.width)-x))m=i});pick(ses[m].k)}
 document.addEventListener('pointerdown',e=>{if(e.target.closest('#plot'))near(e)});
@@ -551,12 +568,14 @@ if(tOpen){const a=document.activeElement,q=a&&a.dataset&&a.dataset.ex?'[data-ex=
 // Trainingsmodus: eine Übung pro Bildschirm, Eingaben laufen über dieselben Handler wie die Liste
 const TK=LS+'-modus';let tOpen=false,ti=0,tw=0,tTimer;
 const sets=(it,w,d)=>((logs[key(w,d)]||{}).ex||{})[it.id]||[];
-const filled=(it,w,d)=>it.t==='check'?!!sets(it,w,d)[0]:sets(it,w,d).some(valid);
-const full=(it,w,d)=>it.t==='check'?!!sets(it,w,d)[0]:sets(it,w,d).filter(valid).length>=setsFor(it,w);
+const teilS=(id,w,d)=>(((logs[key(w,d)]||{}).ex||{})[id]||[]).filter(valid);
+const filled=(it,w,d)=>it.t==='check'?!!sets(it,w,d)[0]:teile(it,w,d).some(([i])=>teilS(i,w,d).length);
+const full=(it,w,d)=>it.t==='check'?!!sets(it,w,d)[0]:teile(it,w,d).every(([i])=>teilS(i,w,d).length>=setsFor(it,w));
 function sumHtml(){const{w,d}=cur,I=items(w,d),k=key(w,d),n=I.filter(it=>full(it,w,d)).length;
-return '<div class="sum"><h2>Zusammenfassung</h2><p>'+n+' von '+I.length+' Übungen vollständig. Tippe auf eine Übung, um etwas zu ändern.</p>'+I.map((it,j)=>{const L=sets(it,w,d),v=it.t==='check'?[]:L.filter(valid);let r='offen',x='';
-if(it.t==='check')r=L[0]?'Erledigt':'offen';else if(v.length){r=fmtSets(it,v);if(it.t==='stack'||it.t==='kb'){const P=points(it.id),q=P.findIndex(p=>p.k===k);x=q<0?'<span class="dn">kg fehlen noch</span>':deltas(P,q)}
-if(v.length<setsFor(it,w))x+='<span>'+v.length+' von '+setsFor(it,w)+' Sätzen</span>'}
+return '<div class="sum"><h2>Zusammenfassung</h2><p>'+n+' von '+I.length+' Übungen vollständig. Tippe auf eine Übung, um etwas zu ändern.</p>'+I.map((it,j)=>{let r='offen',x='';if(it.t==='check')r=sets(it,w,d)[0]?'Erledigt':'offen';else{const T=teile(it,w,d),A=[],N=setsFor(it,w);
+for(const[id,se]of T){const v=teilS(id,w,d),vn=se?'<em>'+se+'</em> ':'';if(!v.length){if(se)A.push(se+' offen');continue}A.push((se?se+' ':'')+fmtSets(it,v));if(it.t==='stack'||it.t==='kb'){const P=points(id),q=P.findIndex(p=>p.k===k);x+=(vn&&'<span class="zs">'+vn)+(q<0?'<span class="dn">kg fehlen noch</span>':deltas(P,q))}
+if(v.length<N)x+='<span>'+(/stack|kb/.test(it.t)?'':vn)+v.length+' von '+N+' Sätzen</span>';if(vn&&/stack|kb/.test(it.t))x+='</span>'}
+if(x||A.some(t=>!/ offen$/.test(t)))r=A.join(' | ')}
 return '<button class="hrow" data-tj="'+j+'"><span class="t"><b>'+esc(short(it))+'</b><small>'+esc(r)+'</small></span>'+(x?'<span class="dl">'+x+'</span>':'')+'</button>'}).join('')+'</div>'}
 function trBuild(){const{w,d}=cur;$('ts').innerHTML=items(w,d).map(it=>'<section class="sl">'+card(it,w,d)+'</section>').join('')+'<section class="sl">'+sumHtml()+'</section>'}
 function trProg(){const{w,d}=cur;$('tp').innerHTML=items(w,d).map((it,j)=>'<i class="'+(full(it,w,d)?'ok ':'')+(j===ti?'on':'')+'"></i>').join('');try{localStorage.setItem(TK,JSON.stringify({w,d,i:ti,t:Date.now()}))}catch(e){}}
@@ -598,8 +617,8 @@ if(b.dataset.day){cur={w:cur.w,d:+b.dataset.day};touched=true;render();return}
 if(b.id==='prev'||b.id==='nextw'){cur={w:Math.min(lastW(),Math.max(1,cur.w+(b.id==='prev'?-1:1))),d:cur.d};touched=true;render();return}
 const k=key(cur.w,cur.d);
 if(b.dataset.chk){const E=entry(k),L=E.ex[b.dataset.chk]||(E.ex[b.dataset.chk]=[]);L[0]=!L[0];save(k);b.setAttribute('aria-pressed',L[0]);b.textContent=L[0]?'Erledigt':'Als erledigt markieren';if(tOpen)trProg();return}
-if(b.dataset.apply){const it=items(cur.w,cur.d).find(x=>x.id===b.dataset.apply),s=suggest(it,cur.w,prevFor(it.id,cur.w,cur.d)),E=entry(k),L=E.ex[it.id]||(E.ex[it.id]=[]);
-for(let i=0;i<setsFor(it,cur.w);i++){L[i]=Object.assign({},L[i]||{});if(s.kg!=null&&L[i].kg==null)L[i].kg=s.kg;if(s.sec!=null&&L[i].sec==null)L[i].sec=s.sec}
+if(b.dataset.apply){const it=items(cur.w,cur.d).find(x=>x.id===b.dataset.apply),V=vor(it,cur.w,cur.d),E=entry(k);
+for(const{id,s}of V){if(!s)continue;const L=E.ex[id]||(E.ex[id]=[]);for(let i=0;i<setsFor(it,cur.w);i++){L[i]=Object.assign({},L[i]||{});if(s.kg!=null&&L[i].kg==null)L[i].kg=s.kg;if(s.sec!=null&&L[i].sec==null)L[i].sec=s.sec}}
 save(k);if(tOpen){$('ts').children[ti].innerHTML=card(it,cur.w,cur.d);trProg();return}const y=window.scrollY;renderSession();window.scrollTo(0,y);return}
 if(b.id==='done'){const E=entry(k);E.done=!E.done;save(k);const y=window.scrollY;render();window.scrollTo(0,y);return}
 if(b.id==='backup'){const txt=JSON.stringify(logs);navigator.clipboard&&navigator.clipboard.writeText(txt).then(()=>{$('bmsg').textContent='Kopiert.'},()=>{$('bmsg').textContent='Kopieren nicht möglich.'})}});
